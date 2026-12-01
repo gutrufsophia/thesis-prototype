@@ -1,7 +1,8 @@
-# Supabase pauses free-tier projects after 7 days without activity. This job reads
-# one row through the REST API twice a week, so the database never sits idle that
-# long. If the request fails (for example, the project is already paused), the run
-# fails and GitHub sends a notification e-mail.
+# Supabase pauses free-tier projects that have "not seen sufficient activity" for 7 days. Reading
+# one row twice a week was not enough: the project was flagged on 2026-11-27 and paused on
+# 2026-11-28 although that read had succeeded on 2026-11-23 and 2026-11-26. This job now runs the
+# queries a visit to a facility page makes, three times a day. If any request fails (for example,
+# the project is already paused), the run fails and GitHub sends a notification e-mail.
 #
 # Requires two repository secrets (Settings → Secrets and variables → Actions):
 #   SUPABASE_URL       https://<project-ref>.supabase.co
@@ -11,8 +12,8 @@ name: Supabase keep-alive
 
 on:
   schedule:
-    # Mondays and Thursdays at 09:00 UTC: never more than 4 days apart
-    - cron: '0 9 * * 1,4'
+    # Every 8 hours; GitHub delays scheduled runs by several hours, so a single daily run is fragile
+    - cron: '0 1,9,17 * * *'
   workflow_dispatch:
 
 permissions: {}
@@ -22,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Query the database
+      - name: Query the database as a facility page does
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
@@ -31,9 +32,21 @@ jobs:
             echo "::error::SUPABASE_URL and SUPABASE_ANON_KEY secrets must be set"
             exit 1
           fi
-          curl --silent --show-error --fail --retry 3 --retry-delay 20 --max-time 30 \
-            --header "apikey: $SUPABASE_ANON_KEY" \
-            --header "Authorization: Bearer $SUPABASE_ANON_KEY" \
-            --output /dev/null \
-            --write-out "HTTP %{http_code} in %{time_total}s\n" \
-            "$SUPABASE_URL/rest/v1/infraestrutura_saude?select=CO_CNES&limit=1"
+          call() {
+            curl --silent --show-error --fail --retry 3 --retry-delay 20 --max-time 60 \
+              --header "apikey: $SUPABASE_ANON_KEY" \
+              --header "Authorization: Bearer $SUPABASE_ANON_KEY" \
+              --output /dev/null \
+              --write-out "$1 HTTP %{http_code} in %{time_total}s\n" \
+              "${@:2}"
+          }
+          rpc() {
+            call "$1" --request POST --header "Content-Type: application/json" \
+              --data "$2" "$SUPABASE_URL/rest/v1/rpc/$1"
+          }
+          call infraestrutura_saude "$SUPABASE_URL/rest/v1/infraestrutura_saude?select=CO_CNES&limit=1"
+          rpc facility_points '{}'
+          rpc municipal_indicators '{}'
+          rpc district_indicators '{}'
+          # USF Padeiros, 1 km: the spatial query behind every facility page
+          rpc facility_surroundings '{"p_cnes": 9840559, "p_radius_m": 1000}'
