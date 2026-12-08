@@ -168,6 +168,21 @@ main { max-width: 860px; margin: 0 auto; padding: 32px 24px 96px; }
 .option th { width: 50%; font-weight: 400; color: var(--ink-secondary); }
 .option td { font-weight: 500; font-variant-numeric: tabular-nums; }
 
+/* After an export, and once every unit is concluded */
+.sent { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(11, 26, 64, .55); }
+.sent-card { width: min(520px, 100%); display: grid; gap: 14px; justify-items: center; text-align: center; padding: 32px 32px 28px; border-radius: 18px; background: var(--surface); box-shadow: 0 30px 60px -20px rgba(11, 26, 64, .5); }
+.sent-icon { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-tint); color: var(--ok); font-size: 28px; font-weight: 700; }
+.sent-card h2 { margin: 0; font-size: 26px; }
+.sent-card p { color: var(--ink-secondary); }
+.sent-ask { margin-top: 6px; font-weight: 600; color: var(--ink) !important; }
+.sent-mail { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; background: var(--navy-tint); }
+.sent-mail a { font-size: 20px; font-weight: 700; text-decoration: none; word-break: break-all; }
+.sent-mail button { padding: 6px 14px; font-size: 14px; }
+.sent-note { font-size: 14.5px; }
+.all-done { display: grid; gap: 10px; justify-items: start; margin-bottom: 22px; padding: 22px 26px; border-radius: 16px; background: var(--ok-tint); border: 1px solid #bfe3cf; }
+.all-done-title { font-family: var(--f-head); font-size: 22px; font-weight: 700; color: var(--ok); }
+.all-done a { font-weight: 700; }
+
 /* Finish */
 .finish { display: grid; gap: 10px; justify-items: start; padding: 24px 28px; border-radius: 16px; background: var(--surface); box-shadow: 0 0 0 1px var(--hairline); }
 .finish-status { color: var(--ink-secondary); font-size: 15px; }

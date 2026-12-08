@@ -40,9 +40,20 @@
         </div>
         <p class="start-note">Use sempre as mesmas iniciais, no mesmo computador e navegador: é assim que o seu progresso fica guardado.</p>
       </div>
-      <p class="start-guide">Dúvidas? <a href="guia.pdf" target="_blank" rel="noopener">Abra o guia passo a passo (PDF)</a></p>
+      <p class="start-guide">Dúvidas? <a href="guia.pdf" target="_blank" rel="noopener">Abra o guia passo a passo (PDF)</a> ou escreva para <a href="mailto:sophiagutruf@usp.br">sophiagutruf@usp.br</a>. No fim, é para esse e-mail que você envia o arquivo com as suas respostas.</p>
     </section>
     <section id="unit" hidden></section>
+    <div id="sent" class="sent" role="dialog" aria-modal="true" aria-labelledby="sent-title" hidden>
+      <div class="sent-card">
+        <p class="sent-icon" aria-hidden="true">✓</p>
+        <h2 id="sent-title">Arquivo baixado</h2>
+        <p>O navegador salvou <b id="sent-file">anotacao.json</b>, normalmente na pasta <b>Downloads</b>.</p>
+        <p class="sent-ask">Envie esse arquivo por e-mail para a Sophia:</p>
+        <div class="sent-mail"><a id="sent-mail" href="mailto:sophiagutruf@usp.br">sophiagutruf@usp.br</a><button type="button" id="copy-mail">Copiar</button></div>
+        <p class="sent-note" id="sent-note"></p>
+        <button type="button" id="sent-close" class="primary">Entendi</button>
+      </div>
+    </div>
   </main>
 
   <script src="tasks.js"></script>

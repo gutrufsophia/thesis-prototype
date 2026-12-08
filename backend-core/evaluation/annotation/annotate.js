@@ -271,7 +271,13 @@ function render() {
     el('button', { type: 'button', text: '← Anterior', disabled: state.current === 0, onclick: () => go(state.current - 1) }),
     el('span', { class: 'unit-count', text: `Unidade ${state.current + 1} de ${state.order.length}` }),
     el('button', { type: 'button', text: 'Próxima →', disabled: state.current === state.order.length - 1, onclick: () => go(state.current + 1) }));
-  $('unit').replaceChildren(nav,
+  const allDone = Object.values(state.units).filter((u) => u.done_at).length === TASKS.units.length;
+  const finished = allDone ? el('div', { class: 'all-done' },
+    el('p', { class: 'all-done-title', text: 'Você concluiu as 10 unidades!' }),
+    el('p', {}, 'Agora clique em ', el('b', { text: 'Exportar anotações' }), ', no alto da tela, e envie o arquivo para ',
+      el('a', { href: `mailto:${MAIL}`, text: MAIL }), '.'),
+    el('button', { type: 'button', class: 'primary', text: 'Exportar anotações', onclick: exportState })) : null;
+  $('unit').replaceChildren(...(finished ? [finished] : []), nav,
     el('header', { class: 'unit-head' }, el('h1', { text: unit.name }), el('p', { text: unit.type })),
     errorStep(unit, rec, done),
     omittedStep(unit, rec, done),
@@ -279,6 +285,7 @@ function render() {
       el('button', {
         type: 'button', id: 'finish', class: 'primary', text: 'Concluir unidade e ir para a próxima', disabled: true,
         onclick: () => { rec.done_at = new Date().toISOString(); save(); go(state.current + 1); },
+
       }),
       el('p', { id: 'finish-status', class: 'finish-status' }),
     ]));
@@ -299,6 +306,25 @@ function exportState() {
   document.body.append(link);
   link.click();
   link.remove();
+  showSent();
+}
+
+// After an export: where the file went and who to send it to
+const MAIL = 'sophiagutruf@usp.br';
+
+function showSent() {
+  const done = Object.values(state.units).filter((u) => u.done_at).length;
+  $('sent-file').textContent = `anotacao_${state.annotator}.json`;
+  $('sent-note').textContent = done < TASKS.units.length
+    ? `Você concluiu ${done} de ${TASKS.units.length} unidades. Se ainda for continuar, exporte de novo no fim e envie o arquivo mais recente.`
+    : 'Você concluiu as 10 unidades. Obrigada pela ajuda!';
+  $('copy-mail').textContent = 'Copiar';
+  $('sent').hidden = false;
+  $('sent-close').focus();
+}
+
+function hideSent() {
+  $('sent').hidden = true;
 }
 
 function importState(file) {
@@ -330,4 +356,10 @@ $('begin').addEventListener('click', () => {
   render();
 });
 $('export').addEventListener('click', exportState);
+$('sent-close').addEventListener('click', hideSent);
+$('sent').addEventListener('click', (event) => { if (event.target === $('sent')) hideSent(); });
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !$('sent').hidden) hideSent(); });
+$('copy-mail').addEventListener('click', () => {
+  navigator.clipboard?.writeText(MAIL).then(() => { $('copy-mail').textContent = 'Copiado!'; }, () => {});
+});
 $('import').addEventListener('change', (event) => event.target.files[0] && importState(event.target.files[0]));
