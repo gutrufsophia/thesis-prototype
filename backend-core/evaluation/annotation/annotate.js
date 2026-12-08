@@ -14,6 +14,9 @@ const CATEGORIES = [
   ['OUTRO', 'Outro erro'],
 ];
 
+// Short names for the recorded errors; the saved value stays the code
+const CATEGORY_NAME = { NUMERO: 'Número', ESCALA: 'Escala', NOME: 'Nome', PALAVRA: 'Palavra', CONTEXTO: 'Contexto', NAO_VERIFICAVEL: 'Não verificável', OUTRO: 'Outro' };
+
 let state = null;
 
 const $ = (id) => document.getElementById(id);
@@ -89,6 +92,7 @@ function renderProgress() {
   if (!state) return;
   const done = Object.values(state.units).filter((u) => u.done_at).length;
   $('progress').textContent = `${state.annotator} · ${done} de ${TASKS.units.length} unidades concluídas`;
+  $('progress-fill')?.style.setProperty('--p', done / TASKS.units.length);
 }
 
 // What the text left out: tick the facts that should have been told, or "Nenhuma". The two are
@@ -197,7 +201,7 @@ function sentenceBlock(sentence, index, total, rec, done) {
             onchange: (event) => { rec.reviewed[sentence.id] = event.target.checked; save(); mark(); },
           }), el('span', { text: 'Sim, conferida: sem erros' })),
           errors.length ? el('ul', { class: 'errors' }, errors.map((e, i) => el('li', {},
-            el('span', { class: 'error-category', text: e.category }),
+            el('span', { class: 'error-category', text: CATEGORY_NAME[e.category] || e.category }),
             el('span', { text: `“${e.span}”${e.correction ? ` → ${e.correction}` : ''}` }),
             done ? null : el('button', {
               type: 'button', class: 'link', text: 'remover',

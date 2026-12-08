@@ -4,6 +4,9 @@ server {
     root /usr/share/nginx/html;
     index index.html;
 
+    # Behind Render's proxy, a redirect such as /anotacao -> /anotacao/ must not name the internal port
+    absolute_redirect off;
+
     gzip on;
     gzip_types text/css application/javascript application/json;
 
