@@ -69,31 +69,34 @@ function provenance(body) {
  *   where a sentence about `fact` leads; a null title leaves the sentence plain
  */
 export function renderNarrative(container, body, link) {
-  const hasLead = body.plan[0].length > 0;
+  // Empty plan paragraphs are not rendered (a large hospital has no lead), so label by plan position
+  const parts = body.plan.map((ids, i) => i).filter((i) => body.plan[i].length);
   container.replaceChildren(
     el('h3', { class: 'card-title', text: t('narrative.title') }),
-    el('div', { class: 'narrative-layout' },
-      el('div', { class: 'narrative-body' },
-        ...body.paragraphs.map((paragraph, i) => el('p', { class: `narrative-text${hasLead && i === 0 ? ' is-lead' : ''}` },
-          paragraph.map((sentence) => renderSentence(sentence, body.caveats, link)))),
-        el('p', { class: 'hint', text: `${t('narrative.auto')} ${link ? t('narrative.clickHint') : ''}`.trim() }),
-        provenance(body)),
-      scaleKey(body)));
+    el('div', { class: 'narrative-body' },
+      scaleKey(body),
+      ...body.paragraphs.map((paragraph, i) => el('div', { class: `narrative-part${parts[i] === 0 ? ' is-lead' : ''}` },
+        el('p', { class: 'narrative-label', text: t(`narrative.part.${parts[i]}`) }),
+        el('p', { class: 'narrative-text' }, paragraph.map((sentence) => renderSentence(sentence, body.caveats, link))))),
+      el('p', { class: 'hint', text: `${t('narrative.auto')} ${link ? t('narrative.clickHint') : ''}`.trim() }),
+      provenance(body)));
   container.hidden = false;
 }
 
-const SCALES = ['radius', 'catchment', 'district', 'city', 'municipality', 'region'];
+const SCALES = ['unit', 'radius', 'catchment', 'district', 'city', 'municipality', 'region'];
 
-/** Key to the scale colours used in this text, so the colour is never the only cue. */
+/** Key to the scale colours used in this text, so the colour is never the only cue; the note is on hover. */
 function scaleKey(body) {
   const used = new Set(body.paragraphs.flat().flatMap((sentence) => sentence.segments.map((segment) => segment.scope)));
   const scales = SCALES.filter((scale) => used.has(scale));
   if (!scales.length) return null;
-  return el('aside', { class: 'scale-key' },
-    el('h4', { text: t('narrative.scales') }),
-    el('ul', {}, scales.map((scale) => el('li', {},
-      el('span', { class: `scope-inline scope-${scale}`, text: t(`narrative.scaleName.${scale}`) }),
-      el('span', { class: 'hint', text: t(`narrative.scaleNote.${scale}`) })))));
+  return el('p', { class: 'scale-key' },
+    el('span', { class: 'scale-key-title', text: t('narrative.scales') }),
+    ...scales.map((scale) => el('span', {
+      class: `scope-inline scope-${scale}`,
+      title: t(`narrative.scaleNote.${scale}`),
+      text: t(`narrative.scaleName.${scale}`),
+    })));
 }
 
 export function renderNarrativeState(container, key) {
