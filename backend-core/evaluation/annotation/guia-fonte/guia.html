@@ -6,366 +6,422 @@
 <title>Guia da anotação</title>
 <style>
 {{fonts}}
-/* Layout: an A4 document that also reads on screen. Each step is a band: instructions on the left, the screen it
-   describes on the right, with orange numbers on the screenshot matching the numbered instructions.
-   Single light look; navy for structure, the tool's blue for its buttons, orange only for the callout numbers. */
+/* Layout: one A4 page per step. A navy band on top says where you are (step N of 7, with dots); below it,
+   a large screenshot with orange numbers and the matching numbered instructions, big type and air.
+   On screen the pages stack like a PDF viewer; on a phone they flow as one column. */
 :root {
   --paper: #ffffff;
-  --page: #eef0f4;
+  --desk: #dfe3eb;
   --ink: #161b26;
-  --ink-2: #4a5164;
+  --ink-2: #485065;
   --ink-3: #737b8f;
   --line: #e2e5ec;
   --navy: #142d69;
-  --navy-soft: #e9eef8;
-  --tool: #1e5aa8;
+  --navy-soft: #edf1f9;
+  --sky: #c9d3ea;
   --orange: #f08a2e;
+  --orange-ink: #b4530f;
   --green: #17764a;
-  --green-soft: #e4f4eb;
+  --green-soft: #e6f5ec;
   --amber: #8a5000;
   --amber-soft: #fdf1df;
-  --red: #b3261e;
+  --red: #a3271f;
+  --red-soft: #fbebe9;
   --f-text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --f-head: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { background: var(--page); }
-body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 var(--f-text); -webkit-font-smoothing: antialiased; }
-.sheet { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 64px; display: grid; gap: 22px; }
-h1, h2, h3 { margin: 0; font-family: var(--f-head); color: var(--navy); line-height: 1.1; text-wrap: balance; font-variation-settings: "opsz" 64; }
-h1 { font-size: 46px; font-weight: 750; letter-spacing: -0.025em; }
-h2 { font-size: 27px; font-weight: 700; letter-spacing: -0.015em; }
-h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.005em; }
+html, body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.55 var(--f-text); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; font-family: var(--f-head); line-height: 1.08; text-wrap: balance; font-variation-settings: "opsz" 72; }
 p { margin: 0; }
-b, strong { font-weight: 600; color: var(--ink); }
+b { font-weight: 600; }
 ol, ul { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; }
 
-/* ---------- Blocks ---------- */
-.card { background: var(--paper); border-radius: 16px; padding: 28px 32px; box-shadow: 0 1px 2px rgba(22, 27, 38, .05), 0 0 0 1px var(--line); }
-.cover { padding: 36px 40px 32px; display: grid; gap: 18px; }
-.kicker { font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); filter: brightness(.82); }
-.cover .lead { font-size: 19px; color: var(--ink-2); max-width: 58ch; }
-.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); padding-top: 16px; }
-.facts div { display: grid; gap: 2px; padding-right: 12px; }
-.facts .v { font-family: var(--f-head); font-weight: 700; font-size: 22px; color: var(--navy); line-height: 1.1; }
-.facts .k { font-size: 13.5px; color: var(--ink-3); line-height: 1.35; }
+/* ---------- Pages ---------- */
+.doc { display: grid; gap: 28px; justify-content: center; padding: 28px 16px 60px; }
+.page { position: relative; width: 210mm; height: 297mm; background: var(--paper); box-shadow: 0 18px 40px -24px rgba(20, 30, 60, .5); display: flex; flex-direction: column; overflow: hidden; }
+.body { flex: 1; padding: 11mm 15mm 0; display: flex; flex-direction: column; gap: 7mm; min-height: 0; }
+.foot { display: flex; justify-content: space-between; padding: 0 15mm 8mm; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.three .q { background: var(--navy); color: #fff; border-radius: 14px; padding: 20px 22px; display: grid; gap: 6px; align-content: start; }
-.three .q .n { font-family: var(--f-head); font-weight: 800; font-size: 30px; line-height: 1; color: var(--orange); }
-.three .q h3 { color: #fff; font-size: 20px; }
-.three .q p { color: #c9d3ea; font-size: 15px; line-height: 1.45; }
-.label-row { display: flex; align-items: baseline; gap: 10px; margin: 4px 2px -6px; }
-.label-row .t { font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+/* Band: where you are */
+.band { background: var(--navy); color: #fff; padding: 9mm 15mm 8mm; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 20px; align-items: end; }
+.band .where { grid-column: 1; font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); }
+.band h2 { grid-column: 1; font-size: 34px; font-weight: 750; letter-spacing: -0.02em; color: #fff; }
+.band .sub { grid-column: 1; font-size: 15.5px; color: var(--sky); max-width: 60ch; }
+.dots { grid-column: 2; grid-row: 1 / span 3; align-self: center; display: flex; gap: 7px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, .22); }
+.dots i.on { background: var(--orange); }
+.dots i.done { background: var(--sky); }
 
-/* ---------- Steps ---------- */
-.step { display: grid; gap: 18px; }
-.step-head { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 16px; }
-.step-head .n { width: 56px; height: 56px; border-radius: 16px; background: var(--navy); color: #fff; display: grid; place-items: center; font-family: var(--f-head); font-weight: 800; font-size: 28px; }
-.step-head .sub { color: var(--ink-2); font-size: 15.5px; margin-top: 3px; }
-.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-.cols.wide-fig { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); }
-.cols.one { grid-template-columns: minmax(0, 1fr); }
-.col { display: grid; gap: 14px; align-content: start; min-width: 0; }
+/* Section heading inside a page */
+.h { display: flex; align-items: center; gap: 12px; }
+.h .tag { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--navy); color: #fff; font-family: var(--f-head); font-weight: 800; font-size: 17px; }
+.h h3 { font-size: 23px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
 
-/* Numbered instructions whose numbers match the orange callouts on the screenshot */
-.callouts { display: grid; gap: 12px; }
-.callouts li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; }
-.callouts .m { width: 28px; height: 28px; margin-top: 1px; }
-.m { display: inline-grid; place-items: center; border-radius: 50%; background: var(--orange); color: var(--navy); font-weight: 700; font-size: 14.5px; line-height: 1; font-variant-numeric: tabular-nums; }
-.plain { display: grid; gap: 8px; }
-.plain li { position: relative; padding-left: 20px; }
-.plain li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--navy); opacity: .55; }
+/* Instructions whose numbers match the orange numbers on the screenshot */
+.steps { display: grid; gap: 4.5mm; }
+.steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; font-size: 16.5px; line-height: 1.5; }
+.m { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--orange); color: var(--navy); font-weight: 700; font-size: 15.5px; line-height: 1; }
+.ui { display: inline-block; font-size: .92em; font-weight: 600; color: var(--navy); background: var(--navy-soft); border: 1px solid #cdd8ee; border-radius: 7px; padding: 0 8px; white-space: nowrap; }
+.file { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .9em; background: #f1f3f7; border-radius: 5px; padding: 1px 6px; }
 
-.ui { display: inline-block; font-size: .9em; font-weight: 600; color: var(--tool); background: #f2f6fc; border: 1px solid #c7d6ec; border-radius: 6px; padding: 0 7px; white-space: nowrap; }
-a.link { color: var(--navy); font-weight: 600; word-break: break-word; }
-.cover-link { font-size: 16px; padding: 10px 14px; border-radius: 10px; background: var(--navy-soft); color: var(--ink-2); }
-.cover-link a { color: var(--navy); font-weight: 700; }
-.file { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .9em; background: var(--page); border-radius: 5px; padding: 1px 6px; }
-
-/* Screenshot with callouts */
-figure { margin: 0; display: grid; gap: 8px; }
-.shot { position: relative; border-radius: 12px; overflow: visible; }
-.shot img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 14px 34px -22px rgba(20, 30, 60, .45), 0 0 0 1px var(--line); }
-.shot .m { position: absolute; width: 26px; height: 26px; font-size: 13.5px; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px #fff, 0 3px 8px rgba(20, 30, 60, .3); }
-figcaption { font-size: 13px; color: var(--ink-3); }
+/* Screenshots */
+figure { margin: 0; }
+.shot { position: relative; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 16px 36px -24px rgba(20, 30, 60, .55), 0 0 0 1px var(--line); }
+.shot .m { position: absolute; width: 30px; height: 30px; font-size: 14.5px; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px #fff, 0 3px 10px rgba(20, 30, 60, .3); }
 .shot.pad-b { margin-bottom: 26px; }
+.side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 10mm; align-items: start; }
+.side.fig-left { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.side.wide-fig { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.notes.three-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.side.form-row { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; }
+.plainline { font-size: 15px; line-height: 1.5; padding-left: 14px; border-left: 3px solid var(--orange); }
+.type.wide { grid-column: 1 / -1; }
+.form-page .types { gap: 3.5mm; }
+.form-page .type { padding: 11px 15px; gap: 3px; }
+.form-page .type .name { font-size: 17px; }
+.form-page .type p { font-size: 14px; }
+.form-page .type .ex { font-size: 12.5px; }
+.form-page .body { gap: 5.5mm; }
+.side.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fig-center { width: 128mm; max-width: 100%; align-self: center; }
+.col { display: grid; gap: 6mm; align-content: start; min-width: 0; }
 
 /* Notes */
-.note { border-radius: 12px; padding: 14px 18px; display: grid; gap: 4px; font-size: 15px; line-height: 1.5; }
-.note .t { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm; margin-top: auto; padding-bottom: 6mm; }
+.note { border-radius: 14px; padding: 15px 18px; display: grid; gap: 5px; font-size: 14.5px; line-height: 1.5; align-content: start; }
+.note .t { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.note .t::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: currentColor; }
 .note.tip { background: var(--navy-soft); } .note.tip .t { color: var(--navy); }
 .note.ok { background: var(--green-soft); } .note.ok .t { color: var(--green); }
 .note.warn { background: var(--amber-soft); } .note.warn .t { color: var(--amber); }
 
-/* Two answers side by side */
-.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.pair div { border-radius: 12px; padding: 14px 16px; border: 1px solid var(--line); display: grid; gap: 4px; align-content: start; font-size: 15px; line-height: 1.45; }
-.pair .h { font-weight: 700; font-size: 15.5px; }
-.pair .yes .h { color: var(--green); } .pair .no .h { color: var(--red); }
+/* Two answers */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5mm; }
+.pair div { border-radius: 14px; padding: 18px 20px; display: grid; gap: 6px; border: 2px solid; }
+.pair .yes { border-color: #bfe3cf; background: var(--green-soft); }
+.pair .no { border-color: #f0cdc9; background: var(--red-soft); }
+.pair .k { font-family: var(--f-head); font-size: 21px; font-weight: 700; }
+.pair .yes .k { color: var(--green); } .pair .no .k { color: var(--red); }
+.pair p:not(.k) { font-size: 15px; color: var(--ink-2); }
+
+/* ---------- Cover ---------- */
+.cover .hero { background: var(--navy); color: #fff; padding: 22mm 15mm 16mm; display: grid; gap: 8mm; position: relative; overflow: hidden; }
+.cover .hero::after { content: ""; position: absolute; right: -40mm; top: -30mm; width: 120mm; height: 120mm; border-radius: 50%; border: 2px dashed rgba(240, 138, 46, .55); }
+.cover .kicker { font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--orange); }
+.cover h1 { font-size: 60px; font-weight: 800; letter-spacing: -0.035em; color: #fff; }
+.cover .lead { font-size: 19px; line-height: 1.5; color: #dbe2f2; max-width: 34em; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); padding-bottom: 7mm; }
+.facts div { display: grid; gap: 3px; padding-right: 10px; }
+.facts .v { font-family: var(--f-head); font-weight: 800; font-size: 28px; color: var(--navy); line-height: 1; }
+.facts .k { font-size: 13px; color: var(--ink-3); line-height: 1.35; }
+.three-title { font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
+.three { display: grid; gap: 4mm; }
+.three > div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: center; padding: 15px 18px; border-radius: 16px; background: var(--navy-soft); }
+.three .n { width: 52px; height: 52px; border-radius: 15px; display: grid; place-items: center; background: var(--navy); color: var(--orange); font-family: var(--f-head); font-weight: 800; font-size: 26px; }
+.three h3 { font-size: 22px; color: var(--navy); margin-bottom: 2px; }
+.three p { font-size: 15.5px; color: var(--ink-2); }
+.linkbox { margin-top: auto; margin-bottom: 8mm; display: grid; gap: 4px; padding: 16px 20px; border-radius: 16px; border: 2px dashed var(--orange); }
+.linkbox .t { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--orange-ink); }
+.linkbox a { font-family: var(--f-head); font-size: 24px; font-weight: 700; color: var(--navy); text-decoration: none; word-break: break-word; }
+
+/* Step 1 */
+.big-link { display: inline-block; margin-top: 4px; font-weight: 700; color: var(--navy); background: var(--navy-soft); border-radius: 8px; padding: 3px 10px; text-decoration: none; word-break: break-word; }
 
 /* Error types */
-.types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.type { border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; display: grid; gap: 4px; align-content: start; }
-.types .span2 { grid-column: span 2; align-content: center; }
-.type .name { font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
-.type .name::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--orange); margin-right: 8px; vertical-align: 1px; }
+.types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4.5mm; }
+.type { border-radius: 14px; padding: 15px 18px; background: #f7f8fb; border: 1px solid var(--line); display: grid; gap: 5px; align-content: start; }
+.type .name { display: flex; align-items: center; gap: 9px; font-family: var(--f-head); font-size: 19px; font-weight: 700; color: var(--navy); }
+.type .name::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--orange); }
 .type p { font-size: 15px; line-height: 1.45; }
-.type .ex { color: var(--ink-3); font-size: 13.5px; }
+.type .ex { font-size: 13.5px; color: var(--ink-3); font-style: italic; }
 
-/* Questions */
-.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
-.faq div { display: grid; gap: 4px; align-content: start; padding-top: 12px; border-top: 1px solid var(--line); }
-.faq h3 { font-family: var(--f-text); font-size: 15.5px; font-weight: 600; color: var(--ink); }
+/* FAQ */
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6mm 9mm; }
+.faq div { display: grid; gap: 5px; align-content: start; padding-top: 4mm; border-top: 3px solid var(--navy-soft); }
+.faq h3 { font-family: var(--f-text); font-size: 16.5px; font-weight: 600; color: var(--navy); line-height: 1.3; }
 .faq p { font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
 
-/* One-page summary to keep beside the tool */
-.crib { background: var(--navy); color: #fff; border-radius: 16px; padding: 30px 34px; display: grid; gap: 20px; }
-.crib h2 { color: #fff; }
-.crib .sub { color: #c9d3ea; }
-.crib-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.crib-grid > div { background: rgba(255, 255, 255, .07); border-radius: 12px; padding: 18px; display: grid; gap: 10px; align-content: start; }
-.crib-grid h3 { color: #fff; font-size: 16px; }
-.crib-grid .when { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
-.crib ol { display: grid; gap: 8px; counter-reset: c; }
-.crib li { counter-increment: c; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; font-size: 14.5px; line-height: 1.45; color: #e7ecf7; }
-.crib li::before { content: counter(c); font-weight: 700; color: var(--orange); }
-.crib li b { color: #fff; }
-.crib .remember { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: #c9d3ea; border-top: 1px solid rgba(255, 255, 255, .14); padding-top: 14px; }
-.crib .remember span::before { content: "✓ "; color: var(--orange); font-weight: 700; }
-.thanks { text-align: center; color: var(--ink-2); font-size: 15px; }
+/* Summary */
+.crib { background: var(--navy); color: #fff; }
+.crib .body { padding-top: 18mm; gap: 9mm; }
+.crib .where { font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--orange); }
+.crib h2 { font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -0.025em; }
+.crib .sub { font-size: 16px; color: var(--sky); margin-top: 6px; }
+.crib-list { display: grid; gap: 6mm; }
+.crib-list > div { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 18px; padding: 18px 22px; border-radius: 18px; background: rgba(255, 255, 255, .07); }
+.crib-list .n { width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; background: var(--orange); color: var(--navy); font-family: var(--f-head); font-weight: 800; font-size: 26px; }
+.crib-list .when { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+.crib-list h3 { font-size: 21px; color: #fff; margin: 2px 0 8px; }
+.crib-list ol { display: grid; gap: 6px; counter-reset: c; }
+.crib-list li { counter-increment: c; display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 6px; font-size: 15px; color: #e7ecf7; }
+.crib-list li::before { content: counter(c) "."; font-weight: 700; color: var(--sky); }
+.crib-list b { color: #fff; }
+.remember { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin-top: auto; margin-bottom: 8mm; padding-top: 7mm; border-top: 1px solid rgba(255, 255, 255, .16); font-size: 14.5px; color: var(--sky); }
+.remember span::before { content: "✓  "; color: var(--orange); font-weight: 700; }
+.crib .foot { color: rgba(201, 211, 234, .7); }
 
-@media (max-width: 760px) {
-  body { font-size: 16px; }
-  h1 { font-size: 36px; }
-  .card { padding: 22px 20px; }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
-  .three, .cols, .cols.wide-fig, .pair, .types, .faq, .crib-grid { grid-template-columns: minmax(0, 1fr); }
-  .types .span2 { grid-column: auto; }
+/* ---------- Screen widths ---------- */
+@media screen and (max-width: 860px) {
+  .doc { padding: 0; gap: 0; }
+  .page { width: 100%; height: auto; box-shadow: none; border-bottom: 8px solid var(--desk); }
+  .body { padding: 22px 18px 0; gap: 22px; }
+  .band, .cover .hero { padding: 26px 18px 22px; }
+  .foot { padding: 18px; }
+  .band h2 { font-size: 28px; }
+  .cover h1 { font-size: 44px; }
+  .side.form-row, .side, .side.fig-left, .side.wide-fig, .side.even, .notes, .notes.three-notes, .pair, .types, .faq, .remember { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .dots { display: none; }
+  .side.fig-left > figure { order: 2; }
 }
 
 /* ---------- A4 ---------- */
-@page { size: A4; margin: 12mm 12mm 14mm; }
+@page { size: A4; margin: 0; }
 @media print {
   html, body { background: #fff; }
-  body { font-size: 13.4px; }
-  .sheet { max-width: none; padding: 0; display: block; }
-  .sheet > * + * { margin-top: 12px; }
-  .label-row { margin: 14px 2px 8px; }
-  .card { box-shadow: none; border: 1px solid var(--line); padding: 20px 22px; break-inside: avoid; }
-  .cover { padding: 24px 26px 22px; }
-  h1 { font-size: 38px; }
-  h2 { font-size: 22px; }
-  .cover .lead { font-size: 15.5px; }
-  .three .q { padding: 15px 16px; }
-  .three .q p, .pair div, .type p, .note { font-size: 12.8px; }
-  .type .ex, .faq p { font-size: 12.2px; }
-  .faq h3 { font-size: 13.2px; }
-  .step-head .n { width: 46px; height: 46px; font-size: 23px; border-radius: 13px; }
-  .step-head { grid-template-columns: 46px minmax(0, 1fr); }
-  .step-head .sub { font-size: 13px; }
-  .page-break { break-before: page; }
+  .doc { display: block; padding: 0; }
+  .page { box-shadow: none; break-after: page; }
   .shot img { box-shadow: 0 0 0 1px var(--line); }
-  .crib li { font-size: 12.8px; }
-  .cover { gap: 12px; padding: 20px 24px 18px; }
-  .cover .lead { font-size: 14.5px; }
-  .facts { padding-top: 12px; }
-  .facts .v { font-size: 18px; }
-  .facts .k { font-size: 11.5px; }
-  .three { gap: 10px; }
-  .three .q { padding: 12px 14px; gap: 4px; }
-  .three .q .n { font-size: 22px; }
-  .three .q h3 { font-size: 16px; }
-  .types { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .type { padding: 10px 12px; }
-  .type.full { grid-column: auto; }
-  .step { gap: 14px; }
-  .callouts { gap: 9px; }
-  .note { padding: 10px 14px; }
-  .first-fig { max-width: 340px; justify-self: end; }
 }
 </style>
 </head>
 <body>
-<main class="sheet">
+<main class="doc">
 
-<header class="card cover">
-  <p class="kicker">Avaliação dos textos · TCC</p>
-  <h1>Guia da anotação</h1>
-  <p class="lead">Você vai ler textos curtos sobre unidades de saúde, escritos automaticamente por um computador, e dizer onde eles erram, o que sobra e o que falta. Não precisa saber nada de programação nem de estatística.</p>
-  <div class="facts">
-    <div><span class="v">10</span><span class="k">unidades de saúde para ler</span></div>
-    <div><span class="v">~45 min</span><span class="k">no total, de 3 a 4,5 min por unidade</span></div>
-    <div><span class="v">Pausas</span><span class="k">o progresso fica salvo; dá para voltar depois</span></div>
-    <div><span class="v">Um link</span><span class="k">nada para baixar ou instalar</span></div>
+<!-- 1 · Cover -->
+<section class="page cover">
+  <div class="hero">
+    <p class="kicker">Avaliação dos textos · TCC</p>
+    <h1>Guia da anotação</h1>
+    <p class="lead">Você vai ler textos curtos sobre unidades de saúde, escritos automaticamente por um computador, e dizer onde eles erram, o que sobra e o que falta. Não precisa saber nada de programação nem de estatística.</p>
   </div>
-</header>
+  <div class="body">
+    <div class="facts">
+      <div><span class="v">10</span><span class="k">unidades de saúde para ler</span></div>
+      <div><span class="v">~45 min</span><span class="k">no total, de 3 a 4,5 min por unidade</span></div>
+      <div><span class="v">Pausas</span><span class="k">o progresso fica salvo; dá para voltar depois</span></div>
+      <div><span class="v">Um link</span><span class="k">nada para baixar ou instalar</span></div>
+    </div>
+    <p class="three-title">Em cada unidade, você responde três perguntas</p>
+    <div class="three">
+      <div><span class="n">1</span><div><h3>Tem erro?</h3><p>Compare cada frase com os dados mostrados logo abaixo dela.</p></div></div>
+      <div><span class="n">2</span><div><h3>Faz falta?</h3><p>Diga se a frase é útil para quem lê ou se poderia sair do texto.</p></div></div>
+      <div><span class="n">3</span><div><h3>Faltou algo?</h3><p>No fim da unidade, marque o que deveria estar no texto e não está.</p></div></div>
+    </div>
+    <div class="linkbox"><span class="t">Endereço da ferramenta</span><a href="https://thesis-prototype-rdiz.onrender.com/anotacao/">thesis-prototype-rdiz.onrender.com/anotacao</a></div>
+  </div>
+  <div class="foot"><span>Guia da anotação</span><span>1 / 10</span></div>
+</section>
 
-<div class="label-row"><span class="t">Em cada unidade, você responde três perguntas</span></div>
-<div class="three">
-  <div class="q"><span class="n">1</span><h3>Tem erro?</h3><p>Compare cada frase com os dados mostrados logo abaixo dela.</p></div>
-  <div class="q"><span class="n">2</span><h3>Faz falta?</h3><p>Diga se a frase é útil para quem lê ou se poderia sair do texto.</p></div>
-  <div class="q"><span class="n">3</span><h3>Faltou algo?</h3><p>No fim da unidade, marque o que deveria estar no texto e não está.</p></div>
-</div>
-
-<section class="card step">
-  <div class="step-head"><span class="n">1</span><div><h2>Abra o link e entre</h2><p class="sub">Leva um minuto, e só na primeira vez.</p></div></div>
-  <div class="cols">
-    <div class="col">
-      <ol class="callouts">
-        <li><span class="m">1</span><p>Abra o link no navegador (Chrome, Firefox, Edge ou Safari):<br><a class="link" href="https://thesis-prototype-rdiz.onrender.com/anotacao/">thesis-prototype-rdiz.onrender.com/anotacao</a></p></li>
-        <li><span class="m">2</span><p>Digite <b>suas iniciais</b> (por exemplo, AB). Não use o nome completo.</p></li>
-        <li><span class="m">3</span><p>Clique em <span class="ui">Começar ou continuar</span>.</p></li>
-      </ol>
+<!-- 2 · Step 1 -->
+<section class="page">
+  <header class="band"><p class="where">Passo 1 de 7</p><h2>Abra o link e entre</h2><p class="sub">Leva um minuto, e só na primeira vez.</p>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></header>
+  <div class="body">
+    {{fig:inicio|Tela inicial da ferramenta|campo:2,botao:3}}
+    <ol class="steps">
+      <li><span class="m">1</span><p>Abra o link no navegador (Chrome, Firefox, Edge ou Safari):<br><a class="big-link" href="https://thesis-prototype-rdiz.onrender.com/anotacao/">thesis-prototype-rdiz.onrender.com/anotacao</a></p></li>
+      <li><span class="m">2</span><p>Digite <b>suas iniciais</b> (por exemplo, AB). Não use o nome completo.</p></li>
+      <li><span class="m">3</span><p>Clique em <span class="ui">Começar ou continuar</span>.</p></li>
+    </ol>
+    <div class="notes">
       <div class="note warn"><span class="t">Importante</span><p>Use <b>sempre as mesmas iniciais</b>, no <b>mesmo computador e navegador</b>, e não use janela anônima. É assim que a ferramenta guarda o que você já fez.</p></div>
       <div class="note tip"><span class="t">Demorou para abrir?</span><p>Na primeira visita do dia, o site pode levar até um minuto para carregar: espere, sem fechar a página. Prefira um computador ao celular.</p></div>
     </div>
-    <div class="col first-fig">{{fig:inicio|Tela inicial da ferramenta|campo:2,botao:3}}</div>
   </div>
+  <div class="foot"><span>Guia da anotação</span><span>2 / 10</span></div>
 </section>
 
-<section class="card step page-break">
-  <div class="step-head"><span class="n">2</span><div><h2>Confira cada frase</h2><p class="sub">O texto de cada unidade vem dividido em frases. Para cada uma, há duas perguntas.</p></div></div>
-  <div class="cols wide-fig">
+<!-- 3 · Step 2, question A -->
+<section class="page">
+  <header class="band"><p class="where">Passo 2 de 7</p><h2>Confira cada frase</h2><p class="sub">O texto de cada unidade vem dividido em frases. Para cada uma, há duas perguntas: A e B.</p>
+    <div class="dots" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></header>
+  <div class="body">
+    <div class="fig-center">{{fig:frase|Uma frase com o quadro Dados para conferir e as perguntas A e B|dados:1,sem:2,erro:3}}</div>
     <div class="col">
-      <h3>A frase bate com os dados?</h3>
-      <ol class="callouts">
-        <li><span class="m">1</span><p>Leia a frase e compare com o quadro cinza <b>Dados para conferir</b>, logo abaixo dela.</p></li>
-        <li><span class="m">2</span><p>Bateu? Marque <span class="ui">Sim, conferida: sem erros</span>.</p></li>
-        <li><span class="m">3</span><p>Não bateu? Clique em <span class="ui">Encontrei um erro: registrar</span>.</p></li>
-        <li><span class="m">4</span><p>Copie o <b>trecho com erro</b>, escolha a <b>categoria</b> (página seguinte) e, se quiser, escreva a <b>correção</b>.</p></li>
-        <li><span class="m">5</span><p>Clique em <span class="ui">Adicionar erro</span>. Se houver outro erro na mesma frase, repita. Para desfazer, use <b>remover</b>.</p></li>
-      </ol>
-      <h3>Para quem lê, a frase é…</h3>
-      <ol class="callouts">
-        <li><span class="m">6</span><p>Escolha <span class="ui">Relevante</span> ou <span class="ui">Poderia sair do texto</span>. Responda sempre, mesmo que a frase tenha erro.</p></li>
-      </ol>
+        <div class="h"><span class="tag">A</span><h3>A frase bate com os dados?</h3></div>
+        <ol class="steps">
+          <li><span class="m">1</span><p>Leia a frase e compare com o quadro cinza <b>Dados para conferir</b>, logo abaixo dela.</p></li>
+          <li><span class="m">2</span><p>Bateu? Marque <span class="ui">Sim, conferida: sem erros</span>.</p></li>
+          <li><span class="m">3</span><p>Não bateu? Clique em <span class="ui">Encontrei um erro: registrar</span> (passo 3).</p></li>
+        </ol>
     </div>
-    {{fig:frase|Uma frase, o quadro Dados para conferir e o formulário de erro aberto|dados:1,sem:2,erro:3,trecho:4,adicionar:5,relevancia:6}}
+    <div class="notes">
+      <div class="note ok"><span class="t">Arredondar não é erro</span><p>“Cerca de 32.000” para 31.970 está certo. “Entre os 6%” para “maior que em 94,3%” também.</p></div>
+      <div class="note tip"><span class="t">Depois, a pergunta B</span><p>Toda frase também recebe a pergunta B, sobre a relevância. Ela está na página seguinte.</p></div>
+    </div>
   </div>
-  <div class="pair">
-    <div class="yes"><span class="h">Relevante</span><p>Quem lê a página perderia algo se a frase saísse do texto.</p></div>
-    <div class="no"><span class="h">Poderia sair do texto</span><p>A frase não acrescenta nada, ou repete o que já foi dito.</p></div>
-  </div>
-  <div class="note tip"><span class="t">Quem é o leitor</span><p>Imagine alguém da comunidade, de uma escola ou da gestão da saúde que quer entender o bairro em volta da unidade. Na relevância não há resposta certa: vale a sua impressão.</p></div>
-  <div class="note ok"><span class="t">Arredondar não é erro</span><p>“Cerca de 32.000” para 31.970 está certo. “Entre os 6%” para “maior que em 94,3%” também.</p></div>
+  <div class="foot"><span>Guia da anotação</span><span>3 / 10</span></div>
 </section>
 
-<section class="card step page-break">
-  <div class="step-head"><span class="n">3</span><div><h2>Escolha o tipo de erro</h2><p class="sub">No campo Categoria, escolha o que melhor descreve o problema.</p></div></div>
-  <div class="types">
-    <div class="type"><span class="name">Número</span><p>O número da frase é diferente do número do quadro.</p><p class="ex">A frase diz 90,6%; o quadro diz 9,6%.</p></div>
-    <div class="type"><span class="name">Escala</span><p>O número existe, mas é de outra área: o valor da cidade apresentado como se fosse do bairro.</p><p class="ex">“No raio, 66,8%”, mas 66,8% é o valor do município.</p></div>
-    <div class="type"><span class="name">Nome</span><p>Lugar, ano ou período errado.</p><p class="ex">“Entre 2022 e 2025” para dados de 2022 a 2024.</p></div>
-    <div class="type"><span class="name">Palavra</span><p>Uma comparação ou palavra que não combina com os números.</p><p class="ex">“Acima de” quando o valor é menor.</p></div>
-    <div class="type"><span class="name">Contexto</span><p>Está tudo certo, mas a frase engana: falta um aviso importante, ou um aviso não faz sentido aqui.</p><p class="ex">Uma taxa calculada com pouquíssimos casos, sem aviso.</p></div>
-    <div class="type"><span class="name">Não verificável</span><p>O quadro não traz o dado necessário para conferir a frase.</p><p class="ex">Antes, veja também “Todos os dados desta unidade”, no alto da tela.</p></div>
-    <div class="type"><span class="name">Outro</span><p>Um erro que não cabe em nenhuma das anteriores. Erros de português não contam.</p></div>
-    <div class="note tip span2"><span class="t">Ficou em dúvida entre duas?</span><p>Escolha a que parecer mais próxima e explique no campo <b>Correção</b>.</p></div>
+<!-- 5 · Step 2, question B -->
+<section class="page">
+  <header class="band"><p class="where">Passo 2 de 7 · continuação</p><h2>Pergunta B: a frase é relevante?</h2><p class="sub">Responda para toda frase, mesmo as que têm erro.</p>
+    <div class="dots" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></header>
+  <div class="body">
+    <div class="side">
+      <div class="col">
+        <div class="h"><span class="tag">B</span><h3>Para quem lê, a frase é…</h3></div>
+        <ol class="steps">
+          <li><span class="m">1</span><p>Escolha <span class="ui">Relevante</span> ou <span class="ui">Poderia sair do texto</span>. Responda sempre, mesmo que a frase tenha erro.</p></li>
+        </ol>
+      </div>
+      {{fig:frase|As opções Relevante e Poderia sair do texto, abaixo de cada frase|relevancia:1}}
+    </div>
+    <div class="pair">
+      <div class="yes"><p class="k">Relevante</p><p>Quem lê a página perderia algo se a frase saísse do texto.</p></div>
+      <div class="no"><p class="k">Poderia sair do texto</p><p>Quem lê não perderia nada importante se a frase saísse: na sua visão, ela acrescenta pouco, não é um dado tão importante.</p></div>
+    </div>
+    <div class="notes three-notes">
+      <div class="note tip"><span class="t">Quem é o leitor</span><p>Imagine alguém da comunidade, de uma escola ou da gestão da saúde que quer entender o bairro em volta da unidade.</p></div>
+      <div class="note tip"><span class="t">Não há resposta certa</span><p>Na relevância, vale a sua impressão de quem lê.</p></div>
+      <div class="note ok"><span class="t">Erro e relevância são separados</span><p>Uma frase pode ter erro e ser relevante: registre o erro e marque “Relevante”.</p></div>
+    </div>
   </div>
+  <div class="foot"><span>Guia da anotação</span><span>4 / 10</span></div>
 </section>
 
-<section class="card step">
-  <div class="step-head"><span class="n">4</span><div><h2>Frases de aviso</h2><p class="sub">Algumas frases não trazem números: são avisos para quem lê.</p></div></div>
-  <div class="cols">
-    <div class="col">
-      <p>Por exemplo: “Não há dados de doença para áreas do tamanho do raio: os números a seguir são do distrito.”</p>
-      <ol class="callouts">
-        <li><span class="m">1</span><p>O quadro azul <b>O que conferir nesta frase</b> explica o que olhar.</p></li>
-        <li><span class="m">2</span><p>Confira se o aviso <b>vale para esta unidade</b>. No exemplo: os números seguintes são mesmo do distrito?</p></li>
-        <li><span class="m">3</span><p>Vale? Marque <span class="ui">Sim, conferida: sem erros</span>. Não vale ou engana? Registre como <b>Contexto</b>.</p></li>
-      </ol>
-      <p>Responda também se o aviso é <b>relevante</b> ou se <b>poderia sair</b>.</p>
+<!-- 5 · Step 3, error types -->
+<section class="page form-page">
+  <header class="band"><p class="where">Passo 3 de 7</p><h2>Registre o erro</h2><p class="sub">Preencha o formulário e escolha, em Categoria, o tipo de erro.</p>
+    <div class="dots" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i><i></i><i></i></div></header>
+  <div class="body">
+    <div class="side form-row">
+      {{fig:erro|O formulário para registrar um erro|}}
+      <div class="col">
+        <p class="plainline">Uma frase pode ter <b>mais de um erro</b>: registre cada um separadamente, clicando em <span class="ui">Adicionar erro</span> de novo.</p>
+        <p class="plainline">Registrou errado? Use <b>remover</b>, ao lado do erro.</p>
+        <p class="plainline">A <b>correção</b> é opcional.</p>
+        <p class="plainline">Em dúvida entre dois tipos? Escolha o mais próximo e explique na <b>correção</b>.</p>
+      </div>
     </div>
-    {{fig:aviso|Uma frase de aviso com o quadro azul O que conferir nesta frase|conferir:1,dados:2,sem:3}}
+    <div class="h"><span class="tag">?</span><h3>Que tipo de erro é?</h3></div>
+    <div class="types">
+      <div class="type"><span class="name">Número</span><p>O número da frase é diferente do número do quadro.</p><p class="ex">A frase diz 90,6%; o quadro diz 9,6%.</p></div>
+      <div class="type"><span class="name">Escala</span><p>O número existe, mas é de outra área: o valor da cidade apresentado como se fosse do bairro.</p><p class="ex">“No raio, 66,8%”, mas 66,8% é o valor do município.</p></div>
+      <div class="type"><span class="name">Nome</span><p>Lugar, ano ou período errado.</p><p class="ex">“Entre 2022 e 2025” para dados de 2022 a 2024.</p></div>
+      <div class="type"><span class="name">Palavra</span><p>Uma comparação ou palavra que não combina com os números.</p><p class="ex">“Acima de” quando o valor é menor.</p></div>
+      <div class="type"><span class="name">Contexto</span><p>Está tudo certo, mas a frase engana: falta um aviso importante, ou um aviso não faz sentido aqui.</p><p class="ex">Uma taxa calculada com pouquíssimos casos, sem aviso.</p></div>
+      <div class="type"><span class="name">Não verificável</span><p>O quadro não traz o dado necessário para conferir a frase.</p><p class="ex">Antes, veja também “Todos os dados desta unidade”, no alto da tela.</p></div>
+      <div class="type wide"><span class="name">Outro</span><p>Um erro que não cabe em nenhuma das anteriores. Erros de português não contam.</p></div>
+    </div>
   </div>
+  <div class="foot"><span>Guia da anotação</span><span>5 / 10</span></div>
 </section>
 
-<section class="card step page-break">
-  <div class="step-head"><span class="n">5</span><div><h2>Veja o que ficou de fora</h2><p class="sub">Depois das frases, aparece uma lista de até seis informações que o computador calculou, mas não pôs no texto.</p></div></div>
-  <div class="cols">
-    <div class="col">
-      <ol class="callouts">
-        <li><span class="m">1</span><p>Cada informação tem uma <b>etiqueta</b>, como <b>Raio de 1 km</b> ou <b>Município</b>. Dados do município descrevem uma área muito maior que o bairro.</p></li>
-        <li><span class="m">2</span><p>Marque as que <b>deveriam estar no texto</b>, quantas quiser.</p></li>
-        <li><span class="m">3</span><p>Ou marque <b>Nenhuma</b>, se o texto não deixou de fora nada importante.</p></li>
-      </ol>
+<!-- 6 · Step 4, caveats -->
+<section class="page">
+  <header class="band"><p class="where">Passo 4 de 7</p><h2>Frases de aviso</h2><p class="sub">Algumas frases não trazem números: são avisos para quem lê.</p>
+    <div class="dots" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i><i></i></div></header>
+  <div class="body">
+    <div class="side wide-fig">
+      <div class="col">
+        <p class="note tip" style="font-size:15.5px">Por exemplo: “Não há dados de doença para áreas do tamanho do raio: os números a seguir são do distrito.”</p>
+        <ol class="steps">
+          <li><span class="m">1</span><p>O quadro azul <b>O que conferir nesta frase</b> explica o que olhar.</p></li>
+          <li><span class="m">2</span><p>Confira se o aviso <b>vale para esta unidade</b>. No exemplo: os números seguintes são mesmo do distrito?</p></li>
+          <li><span class="m">3</span><p>Vale? Marque <span class="ui">Sim, conferida: sem erros</span>. Não vale ou engana? Registre como <b>Contexto</b>.</p></li>
+        </ol>
+        <p style="font-size:16px">Responda também se o aviso é <b>relevante</b> ou se <b>poderia sair</b>.</p>
+      </div>
+      {{fig:aviso|Uma frase de aviso com o quadro azul O que conferir nesta frase|conferir:1,dados:2,sem:3}}
     </div>
+  </div>
+  <div class="foot"><span>Guia da anotação</span><span>6 / 10</span></div>
+</section>
+
+<!-- 7 · Step 5, left out -->
+<section class="page">
+  <header class="band"><p class="where">Passo 5 de 7</p><h2>Veja o que ficou de fora</h2><p class="sub">Depois das frases, aparece uma lista de até seis informações que o computador calculou, mas não pôs no texto.</p>
+    <div class="dots" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i></div></header>
+  <div class="body">
     {{fig:fora|A etapa O que ficou de fora, com uma informação e a opção Nenhuma|etiqueta:1:t,marcar:2,nenhuma:3}}
+    <ol class="steps">
+      <li><span class="m">1</span><p>Cada informação tem uma <b>etiqueta</b>, como <b>Raio de 1 km</b> ou <b>Município</b>. Dados do município descrevem uma área muito maior que o bairro.</p></li>
+      <li><span class="m">2</span><p>Marque as que <b>deveriam estar no texto</b>, quantas quiser.</p></li>
+      <li><span class="m">3</span><p>Ou marque <b>Nenhuma</b>, se o texto não deixou de fora nada importante.</p></li>
+    </ol>
   </div>
+  <div class="foot"><span>Guia da anotação</span><span>7 / 10</span></div>
 </section>
 
-<section class="card step">
-  <div class="step-head"><span class="n">6</span><div><h2>Conclua e siga para a próxima</h2><p class="sub">Uma unidade por vez, até as dez.</p></div></div>
-  <div class="cols">
-    <div class="col">
-      <ol class="callouts">
-        <li><span class="m">1</span><p>Com tudo respondido, clique em <span class="ui">Concluir unidade e ir para a próxima</span>.</p></li>
-        <li><span class="m">2</span><p>Se o botão estiver apagado, a frase abaixo dele diz o que falta responder.</p></li>
-      </ol>
-      <p>Os botões <span class="ui">← Anterior</span> e <span class="ui">Próxima →</span> trocam de unidade: dá para pular uma e voltar depois.</p>
+<!-- 8 · Steps 6 and 7 -->
+<section class="page">
+  <header class="band"><p class="where">Passos 6 e 7 de 7</p><h2>Conclua cada unidade e, no fim, envie</h2><p class="sub">Uma unidade por vez, até as dez.</p>
+    <div class="dots" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class="on"></i></div></header>
+  <div class="body">
+    <div class="h"><span class="tag">6</span><h3>Conclua e siga para a próxima</h3></div>
+    {{fig:fim|O botão Concluir unidade e a mensagem do que falta|concluir:1:r,status:2:r}}
+    <ol class="steps">
+      <li><span class="m">1</span><p>Com tudo respondido, clique em <span class="ui">Concluir unidade e ir para a próxima</span>.</p></li>
+      <li><span class="m">2</span><p>Se o botão estiver apagado, a frase abaixo dele diz o que falta responder.</p></li>
+    </ol>
+    <div class="note warn"><span class="t">Depois de concluir, não dá para mudar</span><p>Dê uma última olhada antes de clicar. As respostas de uma unidade concluída ficam travadas. Os botões <span class="ui">← Anterior</span> e <span class="ui">Próxima →</span> trocam de unidade: dá para pular uma e voltar depois.</p></div>
+    <div class="h" style="margin-top:3mm"><span class="tag">7</span><h3>No fim, exporte e envie</h3></div>
+    {{fig:barra|A barra do alto com o progresso e os botões Exportar anotações e Importar|progresso:1:b,exportar:2:b,importar:3:b}}
+    <ol class="steps">
+      <li><span class="m">1</span><p>No alto da tela, você vê quantas unidades já concluiu (por exemplo, “10 de 10 unidades concluídas”).</p></li>
+      <li><span class="m">2</span><p>Clique em <span class="ui">Exportar anotações</span>. O navegador baixa o arquivo <span class="file">anotacao_AB.json</span> (com as suas iniciais), normalmente na pasta <b>Downloads</b>. <b>Envie esse arquivo para a Sophia.</b></p></li>
+      <li><span class="m">3</span><p><span class="ui">Importar</span> serve só para continuar em outro computador (veja as dúvidas).</p></li>
+    </ol>
+  </div>
+  <div class="foot"><span>Guia da anotação</span><span>8 / 10</span></div>
+</section>
+
+<!-- 9 · Questions -->
+<section class="page">
+  <header class="band"><p class="where">Ajuda</p><h2>Dúvidas frequentes</h2><p class="sub">Se a sua dúvida não estiver aqui, fale com a Sophia antes de começar.</p></header>
+  <div class="body">
+    <div class="faq">
+      <div><h3>Posso parar e continuar outro dia?</h3><p>Pode. Para continuar, abra o mesmo link, no mesmo computador e navegador, digite as mesmas iniciais e clique em Começar ou continuar.</p></div>
+      <div><h3>E se eu precisar trocar de computador?</h3><p>No computador antigo, clique em Exportar anotações e guarde o arquivo. No novo, abra o link, clique em Importar e escolha esse arquivo.</p></div>
+      <div><h3>O texto deixou de fora algo importante. É erro?</h3><p>Não, a menos que a ausência deixe uma frase enganosa (aí é Contexto). Se a informação estiver na lista do passo 5, marque-a lá.</p></div>
+      <div><h3>O quadro de uma frase está vazio.</h3><p>Abra “Todos os dados desta unidade”, no alto da unidade. Se o dado não estiver em lugar nenhum, registre como Não verificável.</p></div>
+      <div><h3>Posso conversar com quem também está anotando?</h3><p>Só depois que todas as pessoas terminarem. Cada uma anota sozinha, para que as respostas sejam independentes.</p></div>
+      <div><h3>Que dados meus são guardados?</h3><p>Só as suas iniciais e as suas respostas, no seu próprio navegador, até você exportar. Nenhum nome, e-mail ou outro dado pessoal.</p></div>
+      <div><h3>Os textos foram todos escritos do mesmo jeito?</h3><p>Não necessariamente. A ferramenta não diz como cada texto foi gerado, de propósito, para não influenciar a sua leitura.</p></div>
+      <div><h3>Tenho uma dúvida sobre a ferramenta.</h3><p>Fale com a Sophia antes de começar, para não precisar parar no meio.</p></div>
     </div>
-    <div class="col">
-      {{fig:fim|O botão Concluir unidade e a mensagem do que falta|concluir:1:r,status:2:r}}
-      <div class="note warn"><span class="t">Depois de concluir, não dá para mudar</span><p>Dê uma última olhada antes de clicar. As respostas de uma unidade concluída ficam travadas.</p></div>
+  </div>
+  <div class="foot"><span>Guia da anotação</span><span>9 / 10</span></div>
+</section>
+
+<!-- 10 · Summary -->
+<section class="page crib">
+  <div class="body">
+    <div><p class="where">Para deixar ao lado</p><h2>Resumo em uma página</h2><p class="sub">Tudo o que você precisa lembrar enquanto anota.</p></div>
+    <div class="crib-list">
+      <div><span class="n">1</span><div><p class="when">Para cada frase</p><h3>Confira e responda A e B</h3><ol>
+        <li><p>Compare com o quadro <b>Dados para conferir</b>.</p></li>
+        <li><p>Bateu: <b>Sim, conferida: sem erros</b>. Não bateu: <b>Encontrei um erro</b>, trecho, categoria, <b>Adicionar erro</b>.</p></li>
+        <li><p>Sempre: <b>Relevante</b> ou <b>Poderia sair do texto</b>.</p></li>
+      </ol></div></div>
+      <div><span class="n">2</span><div><p class="when">No fim de cada unidade</p><h3>O que ficou de fora</h3><ol>
+        <li><p>Marque o que <b>deveria estar no texto</b>, ou <b>Nenhuma</b>.</p></li>
+        <li><p>Repare na <b>etiqueta</b> de cada informação: raio, distrito ou município.</p></li>
+        <li><p>Clique em <b>Concluir unidade e ir para a próxima</b>.</p></li>
+      </ol></div></div>
+      <div><span class="n">3</span><div><p class="when">Depois das dez</p><h3>Envie</h3><ol>
+        <li><p>Clique em <b>Exportar anotações</b>.</p></li>
+        <li><p>Pegue o arquivo <b>anotacao_</b>… na pasta Downloads.</p></li>
+        <li><p><b>Envie para a Sophia.</b></p></li>
+      </ol></div></div>
+    </div>
+    <div class="remember">
+      <span>Arredondar não é erro</span>
+      <span>Erros de português não contam</span>
+      <span>Mesmas iniciais, mesmo navegador</span>
+      <span>Na relevância, vale a sua impressão</span>
+      <span>Anote sozinha, sem conversar</span>
+      <span>Obrigada pela ajuda!</span>
     </div>
   </div>
+  <div class="foot"><span>Guia da anotação</span><span>10 / 10</span></div>
 </section>
-
-<section class="card step">
-  <div class="step-head"><span class="n">7</span><div><h2>No fim, exporte e envie</h2><p class="sub">É o arquivo com as suas respostas.</p></div></div>
-  {{fig:barra|A barra do alto com o progresso e os botões Exportar anotações e Importar|progresso:1:b,exportar:2:b,importar:3:b}}
-  <ol class="callouts">
-    <li><span class="m">1</span><p>No alto da tela, você vê quantas unidades já concluiu (por exemplo, “10 de 10 unidades concluídas”).</p></li>
-    <li><span class="m">2</span><p>Clique em <span class="ui">Exportar anotações</span>. O navegador baixa o arquivo <span class="file">anotacao_AB.json</span> (com as suas iniciais), normalmente na pasta <b>Downloads</b>. <b>Envie esse arquivo para a Sophia.</b></p></li>
-    <li><span class="m">3</span><p><span class="ui">Importar</span> serve só para continuar em outro computador (veja as dúvidas).</p></li>
-  </ol>
-</section>
-
-<section class="card step">
-  <div class="step-head"><span class="n">?</span><div><h2>Dúvidas frequentes</h2></div></div>
-  <div class="faq">
-    <div><h3>Posso parar e continuar outro dia?</h3><p>Pode. Para continuar, abra o mesmo link, no mesmo computador e navegador, digite as mesmas iniciais e clique em Começar ou continuar.</p></div>
-    <div><h3>E se eu precisar trocar de computador?</h3><p>No computador antigo, clique em Exportar anotações e guarde o arquivo. No novo, abra o link, clique em Importar e escolha esse arquivo.</p></div>
-    <div><h3>O texto deixou de fora algo importante. É erro?</h3><p>Não, a menos que a ausência deixe uma frase enganosa (aí é Contexto). Se a informação estiver na lista do passo 5, marque-a lá.</p></div>
-    <div><h3>O quadro de uma frase está vazio.</h3><p>Abra “Todos os dados desta unidade”, no alto da unidade. Se o dado não estiver em lugar nenhum, registre como Não verificável.</p></div>
-    <div><h3>Posso conversar com quem também está anotando?</h3><p>Só depois que todas as pessoas terminarem. Cada uma anota sozinha, para que as respostas sejam independentes.</p></div>
-    <div><h3>Que dados meus são guardados?</h3><p>Só as suas iniciais e as suas respostas, no seu próprio navegador, até você exportar. Nenhum nome, e-mail ou outro dado pessoal.</p></div>
-    <div><h3>Os textos foram todos escritos do mesmo jeito?</h3><p>Não necessariamente. A ferramenta não diz como cada texto foi gerado, de propósito, para não influenciar a sua leitura.</p></div>
-    <div><h3>Tenho uma dúvida sobre a ferramenta.</h3><p>Fale com a Sophia antes de começar, para não precisar parar no meio.</p></div>
-  </div>
-</section>
-
-<section class="crib page-break">
-  <div><p class="kicker" style="filter:none">Para deixar ao lado</p><h2>Resumo em uma página</h2><p class="sub">Tudo o que você precisa lembrar enquanto anota.</p></div>
-  <div class="crib-grid">
-    <div><span class="when">Para cada frase</span><h3>Etapa 1</h3><ol>
-      <li><p>Compare com o quadro <b>Dados para conferir</b>.</p></li>
-      <li><p>Bateu: <b>Sim, conferida: sem erros</b>. Não bateu: <b>Encontrei um erro</b>, trecho, categoria, <b>Adicionar erro</b>.</p></li>
-      <li><p>Sempre: <b>Relevante</b> ou <b>Poderia sair do texto</b>.</p></li>
-    </ol></div>
-    <div><span class="when">No fim de cada unidade</span><h3>Etapa 2</h3><ol>
-      <li><p>Marque o que <b>deveria estar no texto</b>, ou <b>Nenhuma</b>.</p></li>
-      <li><p>Repare na <b>etiqueta</b> de cada informação: raio, distrito ou município.</p></li>
-      <li><p>Clique em <b>Concluir unidade e ir para a próxima</b>.</p></li>
-    </ol></div>
-    <div><span class="when">Depois das dez</span><h3>Envio</h3><ol>
-      <li><p>Clique em <b>Exportar anotações</b>.</p></li>
-      <li><p>Pegue o arquivo <b>anotacao_</b>… na pasta Downloads.</p></li>
-      <li><p><b>Envie para a Sophia.</b></p></li>
-    </ol></div>
-  </div>
-  <div class="remember">
-    <span>Arredondar não é erro</span>
-    <span>Erros de português não contam</span>
-    <span>Mesmas iniciais, mesmo navegador</span>
-    <span>Na relevância, vale a sua impressão</span>
-    <span>Anote sozinha, sem conversar</span>
-  </div>
-</section>
-
-<p class="thanks">Obrigada pela ajuda!</p>
 
 </main>
 </body>
