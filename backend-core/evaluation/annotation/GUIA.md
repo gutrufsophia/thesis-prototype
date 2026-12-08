@@ -26,7 +26,7 @@ Diferença de arredondamento não é erro: "cerca de 32.000" para 31.970 está c
 Em cada frase, escolha também uma das duas opções. A escolha é obrigatória e não depende de a frase ter erro.
 
 - **Relevante:** quem lê a página perderia algo se a frase saísse do texto.
-- **Poderia sair do texto:** quem lê a página não perderia nada importante se a frase saísse: ela não ajuda a entender o território, repete o que o texto já disse, ou o dado pode ficar só nos cartões da página.
+- **Poderia sair do texto:** quem lê a página não perderia nada importante se a frase saísse: na visão de quem anota, ela acrescenta pouco, não é um dado tão importante.
 
 Pense em alguém da comunidade, da educação ou da gestão que quer entender o território em volta da unidade. Os avisos (por exemplo, "Não há dados de doença para áreas do tamanho do raio…") também são julgados: diga se o aviso ajuda quem lê ou se poderia sair.
 
