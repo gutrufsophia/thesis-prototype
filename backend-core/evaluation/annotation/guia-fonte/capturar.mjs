@@ -45,12 +45,16 @@ await page.click('#begin'); await sleep(800);
 await page.addStyleTag({ content: 'header.bar{position:static !important}' });
 await shoot('barra', 'header.bar', { progresso: '#progress', exportar: '#export', importar: 'label.file' });
 
-// First sentence, with the error form open
+// First sentence as the annotator first sees it
+await shoot('frase', '.sentence', {
+  texto: '.sentence-text', dados: '.data', perguntaA: '.question-label|A frase bate', perguntaB: '.question-label|Para quem lê',
+  sem: 'label|Sim, conferida', erro: 'summary|Encontrei um erro', relevancia: '.segmented',
+});
+// Question A with the error form open
 await page.evaluate(() => { const d = document.querySelector('.sentence details'); if (d) d.open = true; });
 await sleep(300);
-await shoot('frase', '.sentence', {
-  dados: '.data', sem: 'label|Sim, conferida', erro: 'summary|Encontrei um erro', trecho: 'input[placeholder*="trecho"]',
-  categoria: 'select', correcao: 'input[placeholder="opcional"]', adicionar: 'button|Adicionar erro', relevancia: '.segmented, [role="radiogroup"]',
+await shoot('erro', '.question', {
+  trecho: 'input[placeholder*="trecho"]', categoria: 'select', correcao: 'input[placeholder="opcional"]', adicionar: 'button|Adicionar erro',
 });
 await page.evaluate(() => { const d = document.querySelector('.sentence details'); if (d) d.open = false; });
 
