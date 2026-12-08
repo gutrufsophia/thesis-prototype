@@ -37,7 +37,7 @@ def figure(m):
     name, alt, marks = m.group(1).split("|")
     boxes = META[name]["boxes"]
     spans, below = [], False
-    for item in marks.split(","):
+    for item in filter(None, marks.split(",")):
         key, number, *where = item.split(":")
         where = where[0] if where else "l"
         b = boxes[key]

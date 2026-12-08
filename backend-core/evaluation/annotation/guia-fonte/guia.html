@@ -76,8 +76,18 @@ figure { margin: 0; }
 .side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 10mm; align-items: start; }
 .side.fig-left { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
 .side.wide-fig { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.notes.three-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.side.form-row { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; }
+.plainline { font-size: 15px; line-height: 1.5; padding-left: 14px; border-left: 3px solid var(--orange); }
+.type.wide { grid-column: 1 / -1; }
+.form-page .types { gap: 3.5mm; }
+.form-page .type { padding: 11px 15px; gap: 3px; }
+.form-page .type .name { font-size: 17px; }
+.form-page .type p { font-size: 14px; }
+.form-page .type .ex { font-size: 12.5px; }
+.form-page .body { gap: 5.5mm; }
 .side.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.fig-center { width: 106mm; max-width: 100%; align-self: center; }
+.fig-center { width: 128mm; max-width: 100%; align-self: center; }
 .col { display: grid; gap: 6mm; align-content: start; min-width: 0; }
 
 /* Notes */
@@ -163,7 +173,7 @@ figure { margin: 0; }
   .foot { padding: 18px; }
   .band h2 { font-size: 28px; }
   .cover h1 { font-size: 44px; }
-  .side, .side.fig-left, .side.wide-fig, .side.even, .notes, .pair, .types, .faq, .remember { grid-template-columns: minmax(0, 1fr); }
+  .side.form-row, .side, .side.fig-left, .side.wide-fig, .side.even, .notes, .notes.three-notes, .pair, .types, .faq, .remember { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
   .dots { display: none; }
   .side.fig-left > figure { order: 2; }
@@ -226,56 +236,48 @@ figure { margin: 0; }
   <div class="foot"><span>Guia da anotação</span><span>2 / 10</span></div>
 </section>
 
-<!-- 3 · Step 2, the two questions -->
+<!-- 3 · Step 2, question A -->
 <section class="page">
-  <header class="band"><p class="where">Passo 2 de 7</p><h2>Confira cada frase</h2><p class="sub">O texto de cada unidade vem dividido em frases. Para cada uma, há duas perguntas.</p>
+  <header class="band"><p class="where">Passo 2 de 7</p><h2>Confira cada frase</h2><p class="sub">O texto de cada unidade vem dividido em frases. Para cada uma, há duas perguntas: A e B.</p>
     <div class="dots" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></header>
   <div class="body">
-    <div class="fig-center">{{fig:frase|Uma frase com o quadro Dados para conferir e as perguntas A e B|dados:1,sem:2,erro:3,relevancia:4}}</div>
-    <div class="side even">
-      <div class="col">
+    <div class="fig-center">{{fig:frase|Uma frase com o quadro Dados para conferir e as perguntas A e B|dados:1,sem:2,erro:3}}</div>
+    <div class="col">
         <div class="h"><span class="tag">A</span><h3>A frase bate com os dados?</h3></div>
         <ol class="steps">
           <li><span class="m">1</span><p>Leia a frase e compare com o quadro cinza <b>Dados para conferir</b>, logo abaixo dela.</p></li>
           <li><span class="m">2</span><p>Bateu? Marque <span class="ui">Sim, conferida: sem erros</span>.</p></li>
-          <li><span class="m">3</span><p>Não bateu? Clique em <span class="ui">Encontrei um erro: registrar</span> (próxima página).</p></li>
+          <li><span class="m">3</span><p>Não bateu? Clique em <span class="ui">Encontrei um erro: registrar</span> (passo 3).</p></li>
         </ol>
-      </div>
-      <div class="col">
-        <div class="h"><span class="tag">B</span><h3>Para quem lê, a frase é…</h3></div>
-        <ol class="steps">
-          <li><span class="m">4</span><p>Escolha <span class="ui">Relevante</span> ou <span class="ui">Poderia sair do texto</span>. Responda sempre, mesmo que a frase tenha erro.</p></li>
-        </ol>
-      </div>
     </div>
     <div class="notes">
       <div class="note ok"><span class="t">Arredondar não é erro</span><p>“Cerca de 32.000” para 31.970 está certo. “Entre os 6%” para “maior que em 94,3%” também.</p></div>
-      <div class="note tip"><span class="t">Quem é o leitor</span><p>Imagine alguém da comunidade, de uma escola ou da gestão da saúde que quer entender o bairro em volta da unidade.</p></div>
+      <div class="note tip"><span class="t">Depois, a pergunta B</span><p>Toda frase também recebe a pergunta B, sobre a relevância. Ela está na página seguinte.</p></div>
     </div>
   </div>
   <div class="foot"><span>Guia da anotação</span><span>3 / 10</span></div>
 </section>
 
-<!-- 4 · Step 2, recording an error and the relevance answer -->
+<!-- 5 · Step 2, question B -->
 <section class="page">
-  <header class="band"><p class="where">Passo 2 de 7 · continuação</p><h2>Se não bateu, registre o erro</h2><p class="sub">Uma frase pode ter mais de um erro: registre cada um separadamente.</p>
+  <header class="band"><p class="where">Passo 2 de 7 · continuação</p><h2>Pergunta B: a frase é relevante?</h2><p class="sub">Responda para toda frase, mesmo as que têm erro.</p>
     <div class="dots" aria-hidden="true"><i class="done"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></header>
   <div class="body">
-    <div class="side fig-left">
-      {{fig:erro|O formulário para registrar um erro|trecho:1,categoria:2,correcao:3,adicionar:4}}
-      <ol class="steps">
-        <li><span class="m">1</span><p>Copie o <b>trecho com erro</b>.</p></li>
-        <li><span class="m">2</span><p>Escolha a <b>categoria</b> (página seguinte).</p></li>
-        <li><span class="m">3</span><p>Se quiser, escreva a <b>correção</b>.</p></li>
-        <li><span class="m">4</span><p>Clique em <span class="ui">Adicionar erro</span>. Se houver outro erro na mesma frase, repita. Para desfazer, use <b>remover</b>.</p></li>
-      </ol>
+    <div class="side">
+      <div class="col">
+        <div class="h"><span class="tag">B</span><h3>Para quem lê, a frase é…</h3></div>
+        <ol class="steps">
+          <li><span class="m">1</span><p>Escolha <span class="ui">Relevante</span> ou <span class="ui">Poderia sair do texto</span>. Responda sempre, mesmo que a frase tenha erro.</p></li>
+        </ol>
+      </div>
+      {{fig:frase|As opções Relevante e Poderia sair do texto, abaixo de cada frase|relevancia:1}}
     </div>
-    <div class="h"><span class="tag">B</span><h3>Relevante ou poderia sair?</h3></div>
     <div class="pair">
       <div class="yes"><p class="k">Relevante</p><p>Quem lê a página perderia algo se a frase saísse do texto.</p></div>
       <div class="no"><p class="k">Poderia sair do texto</p><p>Quem lê não perderia nada importante se a frase saísse: ela não ajuda a entender o território, ou repete o que já foi dito.</p></div>
     </div>
-    <div class="notes">
+    <div class="notes three-notes">
+      <div class="note tip"><span class="t">Quem é o leitor</span><p>Imagine alguém da comunidade, de uma escola ou da gestão da saúde que quer entender o bairro em volta da unidade.</p></div>
       <div class="note tip"><span class="t">Não há resposta certa</span><p>Na relevância, vale a sua impressão de quem lê.</p></div>
       <div class="note ok"><span class="t">Erro e relevância são separados</span><p>Uma frase pode ter erro e ser relevante: registre o erro e marque “Relevante”.</p></div>
     </div>
@@ -284,10 +286,20 @@ figure { margin: 0; }
 </section>
 
 <!-- 5 · Step 3, error types -->
-<section class="page">
-  <header class="band"><p class="where">Passo 3 de 7</p><h2>Escolha o tipo de erro</h2><p class="sub">No campo Categoria, escolha o que melhor descreve o problema.</p>
+<section class="page form-page">
+  <header class="band"><p class="where">Passo 3 de 7</p><h2>Registre o erro</h2><p class="sub">Preencha o formulário e escolha, em Categoria, o tipo de erro.</p>
     <div class="dots" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="on"></i><i></i><i></i><i></i><i></i></div></header>
   <div class="body">
+    <div class="side form-row">
+      {{fig:erro|O formulário para registrar um erro|}}
+      <div class="col">
+        <p class="plainline">Uma frase pode ter <b>mais de um erro</b>: registre cada um separadamente, clicando em <span class="ui">Adicionar erro</span> de novo.</p>
+        <p class="plainline">Registrou errado? Use <b>remover</b>, ao lado do erro.</p>
+        <p class="plainline">A <b>correção</b> é opcional.</p>
+        <p class="plainline">Em dúvida entre dois tipos? Escolha o mais próximo e explique na <b>correção</b>.</p>
+      </div>
+    </div>
+    <div class="h"><span class="tag">?</span><h3>Que tipo de erro é?</h3></div>
     <div class="types">
       <div class="type"><span class="name">Número</span><p>O número da frase é diferente do número do quadro.</p><p class="ex">A frase diz 90,6%; o quadro diz 9,6%.</p></div>
       <div class="type"><span class="name">Escala</span><p>O número existe, mas é de outra área: o valor da cidade apresentado como se fosse do bairro.</p><p class="ex">“No raio, 66,8%”, mas 66,8% é o valor do município.</p></div>
@@ -295,8 +307,7 @@ figure { margin: 0; }
       <div class="type"><span class="name">Palavra</span><p>Uma comparação ou palavra que não combina com os números.</p><p class="ex">“Acima de” quando o valor é menor.</p></div>
       <div class="type"><span class="name">Contexto</span><p>Está tudo certo, mas a frase engana: falta um aviso importante, ou um aviso não faz sentido aqui.</p><p class="ex">Uma taxa calculada com pouquíssimos casos, sem aviso.</p></div>
       <div class="type"><span class="name">Não verificável</span><p>O quadro não traz o dado necessário para conferir a frase.</p><p class="ex">Antes, veja também “Todos os dados desta unidade”, no alto da tela.</p></div>
-      <div class="type"><span class="name">Outro</span><p>Um erro que não cabe em nenhuma das anteriores. Erros de português não contam.</p></div>
-      <div class="note tip"><span class="t">Ficou em dúvida entre duas?</span><p>Escolha a que parecer mais próxima e explique no campo <b>Correção</b>.</p></div>
+      <div class="type wide"><span class="name">Outro</span><p>Um erro que não cabe em nenhuma das anteriores. Erros de português não contam.</p></div>
     </div>
   </div>
   <div class="foot"><span>Guia da anotação</span><span>5 / 10</span></div>
