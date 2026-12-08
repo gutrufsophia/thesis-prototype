@@ -6,9 +6,11 @@ Tempo estimado: de 3 a 4,5 minutos por unidade, até cerca de 45 minutos no tota
 
 ## Como abrir
 
-1. Abra `annotate.html` no navegador (Chrome, Firefox ou Edge) com dois cliques no arquivo. Não precisa de internet.
-2. Digite um identificador curto (suas iniciais) e use sempre o mesmo. Ele define a ordem das unidades, que é diferente para cada pessoa, e a chave onde o progresso fica salvo.
+1. Abra <https://thesis-prototype-rdiz.onrender.com/anotacao/> no navegador (Chrome, Firefox, Edge ou Safari). Na primeira visita do dia, o site pode levar até um minuto para carregar.
+2. Digite um identificador curto (suas iniciais) e use sempre o mesmo. Ele define a ordem das unidades, que é diferente para cada pessoa, e a chave onde o progresso fica salvo no navegador.
 3. Ao terminar, ou ao trocar de computador, clique em **Exportar anotações** e guarde o arquivo `anotacao_<identificador>.json`. Para continuar em outro computador, use **Importar**.
+
+A versão ilustrada deste guia, para as anotadoras, é `guia.pdf` (fonte em `guia-fonte/`, gerada por `guia-fonte/montar.py`). A ferramenta também abre direto do arquivo `annotate.html`, sem internet; `publicar.sh` copia a ferramenta e o guia para `public/anotacao/`, de onde o site os serve.
 
 As anotações não guardam nome, e-mail nem dado pessoal, só o identificador.
 

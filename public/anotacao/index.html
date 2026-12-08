@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anotação dos textos gerados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="annotate.css">
+</head>
+<body>
+  <header class="bar">
+    <strong class="brand">Anotação <span>· Leitura do território</span></strong>
+    <div class="bar-progress" aria-live="polite">
+      <span id="progress"></span>
+      <span class="progress-track" aria-hidden="true"><i id="progress-fill"></i></span>
+    </div>
+    <span class="bar-actions">
+      <button type="button" id="export">Exportar anotações</button>
+      <label class="file">Importar<input type="file" id="import" accept="application/json"></label>
+    </span>
+  </header>
+
+  <main id="app">
+    <section id="start" class="card">
+      <p class="kicker">Avaliação dos textos · TCC</p>
+      <h1>Boas-vindas à anotação</h1>
+      <p class="start-lead">Você vai ler textos curtos sobre 10 unidades de saúde e dizer onde eles erram, o que sobra e o que falta. Leva cerca de 45 minutos, e dá para parar e voltar depois.</p>
+      <ol class="start-steps">
+        <li><span>1</span><p><b>Tem erro?</b> Compare cada frase com os dados mostrados logo abaixo dela.</p></li>
+        <li><span>2</span><p><b>Faz falta?</b> Diga se a frase é útil para quem lê ou se poderia sair do texto.</p></li>
+        <li><span>3</span><p><b>Faltou algo?</b> No fim da unidade, marque o que deveria estar no texto.</p></li>
+      </ol>
+      <div class="start-form">
+        <label for="annotator">Suas iniciais <span>(por exemplo, AB; sem o nome completo)</span></label>
+        <div class="start-row">
+          <input id="annotator" autocomplete="off" maxlength="12" pattern="[A-Za-z0-9_-]+" placeholder="AB">
+          <button type="button" id="begin" class="primary">Começar ou continuar</button>
+        </div>
+        <p class="start-note">Use sempre as mesmas iniciais, no mesmo computador e navegador: é assim que o seu progresso fica guardado.</p>
+      </div>
+      <p class="start-guide">Dúvidas? <a href="guia.pdf" target="_blank" rel="noopener">Abra o guia passo a passo (PDF)</a></p>
+    </section>
+    <section id="unit" hidden></section>
+  </main>
+
+  <script src="tasks.js"></script>
+  <script src="annotate.js"></script>
+</body>
+</html>
